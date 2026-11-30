@@ -23,5 +23,9 @@ export function loadEnv(file = path.join(ROOT, '.env')) {
     from: process.env.FROM_EMAIL || '',
     replyTo: process.env.REPLY_TO || '',
     trustProxy: process.env.TRUST_PROXY === '1',
+    // Umami analytics (optional). The script tag is injected into the HTML pages at serve time.
+    umamiScript: process.env.UMAMI_SCRIPT_URL || '',            // e.g. https://cloud.umami.is/script.js or https://stats.example.com/script.js
+    umamiId: process.env.UMAMI_WEBSITE_ID || '',                // the website ID (a UUID) from Umami
+    umamiDomains: process.env.UMAMI_DOMAINS || '',              // comma list; defaults to the host of SITE_URL so localhost is not tracked
   };
 }

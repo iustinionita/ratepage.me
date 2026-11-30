@@ -6,6 +6,7 @@
 <title>Ratepage — Your rates, in one link</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!--analytics-->
 <meta name="description" content="Put your promo packages (story, reel, post) in one link for your bio. Brands pick, fill in the brief and pay you directly. No commission.">
 <meta property="og:title" content="Ratepage — Your rates, in one link">
 <meta property="og:url" content="https://ratepage.me/">
@@ -465,9 +466,9 @@ footer{padding:10px 0 40px;text-align:center;color:var(--muted);font-size:.85rem
       <a class="nav-link" href="#how">How it works</a>
       <a class="nav-link" href="#pricing">Pricing</a>
       <a class="nav-link" href="#faq">FAQ</a>
-      <a class="nav-link" href="demo.html">Live demo</a>
-      <a class="cta cta-m" href="demo.html">See live demo</a>
-      <a class="cta cta-d" href="#join">Join the waitlist</a>
+      <a class="nav-link" href="demo.html" data-umami-event="nav_demo_link">Live demo</a>
+      <a class="cta cta-m" href="demo.html" data-umami-event="nav_demo">See live demo</a>
+      <a class="cta cta-d" href="#join" data-umami-event="nav_join">Join the waitlist</a>
     </div>
   </nav>
 </header>
@@ -481,8 +482,8 @@ footer{padding:10px 0 40px;text-align:center;color:var(--muted);font-size:.85rem
       <h1>Your rates, in <span class="hl">one link</span>.</h1>
       <p class="lead">Stop answering “how much for a post?”. Put your packages (story, reel, post) in your bio. Brands pick one, send the brief and pay you directly.</p>
       <div class="hero-ctas">
-        <a class="btn hero-cta" href="#join">Join the waitlist →</a>
-        <a class="btn hero-demo" href="demo.html">See live demo</a>
+        <a class="btn hero-cta" href="#join" data-umami-event="hero_join">Join the waitlist →</a>
+        <a class="btn hero-demo" href="demo.html" data-umami-event="hero_demo">See live demo</a>
       </div>
       <div class="trust">
         <span>No commission on your sales</span>
@@ -846,7 +847,7 @@ footer{padding:10px 0 40px;text-align:center;color:var(--muted);font-size:.85rem
 
 <footer class="wrap">© <span id="yr"></span> Ratepage · ratepage.me</footer>
 
-<div class="sticky" id="sticky"><a class="btn block" href="#join">Join the waitlist →</a></div>
+<div class="sticky" id="sticky"><a class="btn block" href="#join" data-umami-event="sticky_join">Join the waitlist →</a></div>
 
 <script>
 /* ============ CONFIG ============ */
@@ -1068,6 +1069,8 @@ form.addEventListener('submit', async e => {
   try {
     const res = await save(row);
     if (res && res.ref_code) myCode = res.ref_code;
+    // Analytics event: no email or handle is ever sent, only coarse answers.
+    try { window.umami && window.umami.track('waitlist_join', { platform: row.platform, audience: row.audience, brands_reach_out: row.requests, source: row.utm_source || 'direct', referred: !!row.referred_by }); } catch (_) {}
     showDone();
   } catch (ex) {
     console.error(ex);

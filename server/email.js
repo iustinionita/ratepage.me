@@ -36,7 +36,7 @@ export async function sendWelcome(db, cfg, row) {
       headers: {
         Authorization: `Bearer ${cfg.resendKey}`,
         'Content-Type': 'application/json',
-        'Idempotency-Key': `welcome-${row.id}`,   // a retry never sends the same email twice
+        'Idempotency-Key': `welcome-${row.id}-${row.ref_code}`,   // a retry never sends the same email twice (ref_code is random, so a reset database can't reuse an old key)
       },
       body: JSON.stringify({
         from: cfg.from,

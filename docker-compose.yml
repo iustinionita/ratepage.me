@@ -10,6 +10,7 @@ services:
     image: ratepage:latest
     container_name: ratepage
     restart: unless-stopped
+    network_mode: bridge       # the default Docker "bridge" network, same one cloudflared runs on
     ports:
       - "2500:3000"            # to expose it ONLY on that LAN address use: "192.168.1.209:2500:3000"
     env_file:

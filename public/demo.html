@@ -6,6 +6,7 @@
 <title>Maya Hart · Rates & packages — Ratepage demo</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!--analytics-->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FBF7F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -172,7 +173,7 @@ textarea.script::-webkit-scrollbar{display:none}
       <span class="d-tag"><i></i>Live demo</span>
       <span class="d-sub">This is what brands see when they open your link</span>
     </div>
-    <a class="d-btn" href="index.html#join">Join waitlist</a>
+    <a class="d-btn" href="index.html#join" data-umami-event="demo_banner_join">Join waitlist</a>
   </div>
 </div>
 
@@ -310,7 +311,7 @@ textarea.script::-webkit-scrollbar{display:none}
     <span class="pw-tag">Made with</span>
     <a class="pw-logo" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A5CFF"/><stop offset="1" stop-color="#4527D6"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lg2)"/><path d="M24 20v26" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><path d="M24 32c0-8 6-12 15-11" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><circle cx="43.5" cy="43.5" r="5.5" fill="#FFD84D"/></svg><span>rate<i>page</i>.me</span></a>
     <p>Your rates, in one link. Build a page like this for your bio.</p>
-    <a class="pw-btn" href="index.html#join">Create your own page →</a>
+    <a class="pw-btn" href="index.html#join" data-umami-event="demo_footer_create">Create your own page →</a>
   </footer>
 </main>
 
@@ -328,7 +329,7 @@ textarea.script::-webkit-scrollbar{display:none}
     <p class="note">Demo only. Nothing was actually sent or charged.</p>
     <div class="lines" id="lines"></div>
     <div class="paybox"><b>Next in the real product:</b> Maya confirms the date, then you pay her directly with her own payment link (card, PayPal or bank transfer). No commission, no middleman.</div>
-    <a class="btn block" href="index.html#join">I'm a creator. Join the waitlist →</a>
+    <a class="btn block" href="index.html#join" data-umami-event="demo_modal_join">I'm a creator. Join the waitlist →</a>
     <button class="btn block ghost" type="button" id="close">Close demo</button>
   </div>
 </div>
@@ -369,6 +370,7 @@ $('#req').addEventListener('click', () => {
     + `<div class="t"><span>Total</span><span>${fmt(total)}</span></div>`
     + `<div><span class="note">From</span><span class="note">${esc(f.n.value)} · ${esc(f.b.value)}</span></div>`;
   $('#modal').classList.add('open');
+  try { window.umami && window.umami.track('demo_request', { package: pkg.dataset.name, addons: opts.length, total }); } catch (_) {}
 });
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 const closeM = () => $('#modal').classList.remove('open');

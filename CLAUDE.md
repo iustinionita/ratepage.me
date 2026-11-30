@@ -74,6 +74,14 @@ Flow: form → `POST /api/join` (same origin) → validation + honeypot + rate l
 - Tested locally with a mock Resend server: join, duplicate, validation errors, honeypot, rate limit, path traversal, CSV escaping, one email per signup. **Not yet tested against the real Resend API** (no key yet).
 - Hosting: it needs a machine that runs Node continuously with a persistent disk (a small VPS, or Railway/Render/Fly with a volume). Static-only hosts (Cloudflare Pages, Netlify, GitHub Pages) cannot run `/api/join`. Not set up yet.
 
+## Analytics (Umami)
+- Both pages have `<!--analytics-->` in `<head>`. `server/server.js` replaces it at serve time with the Umami `<script defer ... data-website-id ... data-domains>` tag, built from `.env`: `UMAMI_SCRIPT_URL` (e.g. `https://cloud.umami.is/script.js` or the self-hosted `https://HOST/script.js`), `UMAMI_WEBSITE_ID` (UUID), optional `UMAMI_DOMAINS`. Leave them empty and nothing is injected. No IDs are hardcoded in the HTML.
+- `data-domains` defaults to the host of `SITE_URL` (`ratepage.me`), so localhost and LAN tests (`192.168.1.209:2500`) are **not** counted. Set `UMAMI_DOMAINS` if you want to track another host while testing.
+- Click events via `data-umami-event`: `nav_join`, `nav_demo`, `nav_demo_link`, `hero_join`, `hero_demo`, `sticky_join` (index); `demo_banner_join`, `demo_footer_create`, `demo_modal_join` (demo). JS events: `waitlist_join` (platform, audience, brands_reach_out, source, referred) and `demo_request` (package, addons, total). **Never send email or handle in event data.**
+- Umami is cookieless and collects no personal data, which is why no cookie banner is added. If a cookie/consent banner is ever required, revisit this.
+- UTM parameters on links (`?utm_source=tiktok`) are picked up by Umami automatically, and also stored with each signup (`npm run stats`).
+- After changing `.env` on the Docker host: `docker compose up -d` (recreates the container so it reads the new values).
+
 ## Docker
 - Files: `Dockerfile` (node:24-alpine, no npm install, non-root `node` user, healthcheck on `/api/health`), `docker-compose.yml`, `.dockerignore` (keeps `.env`, `data/`, docs and scripts out of the image).
 - Target: the app is exposed on **host port 2500** (container port 3000) on the Docker host **192.168.1.209**, i.e. `http://192.168.1.209:2500`. Compose publishes `"2500:3000"` (all interfaces of the host). To bind only that LAN IP use `"192.168.1.209:2500:3000"`, but that fails unless the machine running Docker really owns that IP.
@@ -81,6 +89,7 @@ Flow: form → `POST /api/join` (same origin) → validation + honeypot + rate l
 - Data: `./data` is bind-mounted to `/app/data`, so `waitlist.sqlite` survives rebuilds. The container runs as uid 1000; create `data/` as that user (or `chown 1000:1000 data`) or SQLite can't write.
 - Admin inside the container: `docker compose exec ratepage node server/cli.js stats` (also `export`, `retry`).
 - `SITE_URL` (in `.env`) is what emails and referral links use; keep it `https://ratepage.me` even though the LAN address is different. Behind Cloudflare/a reverse proxy set `TRUST_PROXY=1`.
+- Network: the service uses `network_mode: bridge` (Docker's default bridge) because the user's Cloudflare Tunnel (`cloudflared`) runs on that network. The default bridge has **no container-name DNS**, so the tunnel's Public Hostname must point at the published host port (`http://192.168.1.209:2500`, or `http://172.17.0.1:2500`), not at `http://ratepage:3000`. With the tunnel in front, set `TRUST_PROXY=1` in `.env` (otherwise every visitor shares the tunnel container's IP and the 8/10min rate limit trips for everyone).
 - Plain HTTP on the LAN only. Public traffic should go through Cloudflare (Tunnel or proxy) for HTTPS.
 - Status: compose file validated with `docker compose config`; the image was **not built or run yet** (Docker Desktop was not running on the dev machine).
 

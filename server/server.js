@@ -110,6 +110,18 @@ async function join(req, res) {
   return json(res, 500, { ok: false, error: 'Try again.' });
 }
 
+/* ---------- Umami analytics snippet (injected where the HTML has <!--analytics-->) ---------- */
+const attr = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function analyticsSnippet() {
+  const okUrl = /^https?:\/\/[^\s"'<>]+$/i.test(cfg.umamiScript);
+  const okId = /^[0-9a-f-]{20,40}$/i.test(cfg.umamiId);
+  if (!cfg.umamiScript && !cfg.umamiId) return '';
+  if (!okUrl || !okId) { console.warn('[umami] UMAMI_SCRIPT_URL and UMAMI_WEBSITE_ID must both be valid, analytics disabled.'); return ''; }
+  const domains = cfg.umamiDomains || new URL(cfg.siteUrl).hostname;
+  return `<script defer src="${attr(cfg.umamiScript)}" data-website-id="${attr(cfg.umamiId)}" data-domains="${attr(domains)}"></script>`;
+}
+const ANALYTICS = analyticsSnippet();
+
 /* ---------- static files from ./public ---------- */
 async function serveStatic(req, res) {
   let p;
@@ -120,8 +132,9 @@ async function serveStatic(req, res) {
   const file = path.normalize(path.join(PUBLIC, p));
   if (!file.startsWith(PUBLIC + path.sep)) return send(res, 403, 'Forbidden');
   try {
-    const buf = await readFile(file);
+    let buf = await readFile(file);
     const ext = path.extname(file).toLowerCase();
+    if (ext === '.html') buf = Buffer.from(buf.toString('utf8').replace('<!--analytics-->', ANALYTICS));
     send(res, 200, buf, {
       'Content-Type': MIME[ext] || 'application/octet-stream',
       'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=86400',
@@ -152,7 +165,8 @@ const server = http.createServer(async (req, res) => {
 server.listen(cfg.port, process.env.HOST || '0.0.0.0', () => {
   console.log(`Ratepage running on http://localhost:${cfg.port}`);
   console.log(`DB: ${cfg.dbPath}`);
-  console.log(cfg.resendKey && cfg.from ? `Email: Resend, from ${cfg.from}` : 'Email: DISABLED (set RESEND_API_KEY and FROM_EMAIL in .env)');
+  console.log(ANALYTICS ? `Analytics: Umami (${cfg.umamiScript})` : 'Analytics: off (set UMAMI_SCRIPT_URL and UMAMI_WEBSITE_ID in .env)');
+  console.log(cfg.resendKey && cfg.from ?`Email: Resend, from ${cfg.from}` : 'Email: DISABLED (set RESEND_API_KEY and FROM_EMAIL in .env)');
 });
 
 const stop = () => { server.close(() => { db.close(); process.exit(0); }); setTimeout(() => process.exit(0), 3000).unref(); };
