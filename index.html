@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ratepage — Your rates, in one link</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="description" content="Put your promo packages (story, reel, post) in one link for your bio. Brands pick, fill in the brief and pay you directly. No commission.">
 <meta property="og:title" content="Ratepage — Your rates, in one link">
 <meta property="og:url" content="https://ratepage.me/">
@@ -43,7 +44,9 @@ section{padding:56px 0}
 /* nav */
 .top{position:sticky;top:0;z-index:30;padding:10px 12px 0}
 .nav{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 14px;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(233,226,214,.9);border-radius:999px;box-shadow:0 8px 24px -14px rgba(23,20,31,.35)}
-.logo{display:inline-flex;align-items:center;gap:9px;font:800 1.2rem/1 var(--head);padding:0 0 3px 6px;letter-spacing:-.03em;text-decoration:none}
+.logo{display:inline-flex;align-items:center;gap:9px;font:800 1.2rem/1 var(--head);padding:0 0 0 2px;letter-spacing:-.03em;text-decoration:none}
+.logo .mark-svg{width:34px;height:34px;flex:none;filter:drop-shadow(0 6px 10px rgba(91,61,245,.35))}
+.logo .wm{padding-bottom:3px}
 .logo .mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#9B5CFF);display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(91,61,245,.8);flex:none}
 .logo .mark svg{width:18px;height:18px;color:#fff}
 .logo i{font-style:normal;color:var(--accent)}
@@ -63,6 +66,9 @@ section{padding:56px 0}
 .hero-grid{display:grid;gap:36px}
 .hero .lead{margin:18px 0 24px}
 .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:.88rem;color:var(--muted)}
+.hero-cta{display:flex;width:100%;min-height:56px;font-size:1.05rem;background:linear-gradient(135deg,#6A4BFF,#4527D6);box-shadow:0 14px 28px -12px rgba(91,61,245,.8)}
+.hero .trust{justify-content:center}
+.hero .eyebrow,.badge{max-width:100%}
 .trust span:before{content:"✓";color:var(--ok);font-weight:700;margin-right:6px}
 
 /* phone demo */
@@ -419,6 +425,8 @@ footer{padding:10px 0 40px;text-align:center;color:var(--muted);font-size:.85rem
   .steps h3{font-size:1.25rem}
   .steps p{font-size:.98rem;max-width:18em;margin-left:auto;margin-right:auto}
   .hero-grid{align-items:start}
+  .hero-cta{display:inline-flex;width:auto}
+  .hero .trust{justify-content:flex-start}
   .hero-l{position:sticky;top:var(--stick,110px)}
   .compare{grid-template-columns:1fr 1fr}
   .row{grid-template-columns:1fr 1fr}
@@ -436,7 +444,8 @@ footer{padding:10px 0 40px;text-align:center;color:var(--muted);font-size:.85rem
 <header class="top">
   <nav class="nav" aria-label="Main">
     <a class="logo" href="#" aria-label="Ratepage home">
-      <span>rate<i>page</i>.me</span>
+      <svg class="mark-svg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A5CFF"/><stop offset="1" stop-color="#4527D6"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lg)"/><path d="M24 20v26" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><path d="M24 32c0-8 6-12 15-11" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><circle cx="43.5" cy="43.5" r="5.5" fill="#FFD84D"/></svg>
+      <span class="wm">rate<i>page</i>.me</span>
     </a>
     <div class="nav-r">
       <a class="nav-link" href="#how">How it works</a>
@@ -455,11 +464,11 @@ footer{padding:10px 0 40px;text-align:center;color:var(--muted);font-size:.85rem
       <span class="badge"><b>New</b> The link in bio for your rates</span>
       <h1>Your rates, in <span class="hl">one link</span>.</h1>
       <p class="lead">Stop answering “how much for a post?”. Put your packages (story, reel, post) in your bio. Brands pick one, send the brief and pay you directly.</p>
-      <a class="btn" href="#join">Get early access →</a>
+      <a class="btn hero-cta" href="#join">Join the waitlist →</a>
       <div class="trust">
         <span>No commission on your sales</span>
         <span>Money goes straight to you</span>
-        <span>Set up in 5 minutes</span>
+        <span>Free to join, no card needed</span>
       </div>
     </div>
 
@@ -795,9 +804,9 @@ footer{padding:10px 0 40px;text-align:center;color:var(--muted);font-size:.85rem
           <label class="radio"><input type="radio" name="requests" value="inca_nu"> Not yet, but I want them to</label>
         </fieldset>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="consent"><input type="checkbox" name="consent" required><span>I agree to receive emails about the launch and for my data to be stored for this purpose. I can unsubscribe at any time.</span></label>
+        <label class="consent"><input type="checkbox" name="consent" required><span>I agree to receive emails about the launch and for my data to be stored for this purpose.</span></label>
         <div class="err" id="err" role="alert"></div>
-        <button class="btn block" type="submit" id="submit">Get early access →</button>
+        <button class="btn block" type="submit" id="submit">Join the waitlist →</button>
         <p class="note" style="color:#8B859B;text-align:center">Free, no card needed. No spam.</p>
       </form>
 
@@ -818,7 +827,7 @@ footer{padding:10px 0 40px;text-align:center;color:var(--muted);font-size:.85rem
 
 <footer class="wrap">© <span id="yr"></span> Ratepage · ratepage.me</footer>
 
-<div class="sticky" id="sticky"><a class="btn block" href="#join">Get early access →</a></div>
+<div class="sticky" id="sticky"><a class="btn block" href="#join">Join the waitlist →</a></div>
 
 <script>
 /* ============ CONFIG ============ */
@@ -1045,7 +1054,7 @@ form.addEventListener('submit', async e => {
   } catch (ex) {
     console.error(ex);
     err.textContent = "Couldn't send. Please try again in a few seconds.";
-    btn.disabled = false; btn.textContent = 'Get early access →';
+    btn.disabled = false; btn.textContent = 'Join the waitlist →';
   }
 });
 

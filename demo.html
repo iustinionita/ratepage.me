@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Maya Hart · Rates & packages — Ratepage demo</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FBF7F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +18,7 @@
   --head:'Bricolage Grotesque',system-ui,sans-serif; --body:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px;padding-bottom:96px}
 a{color:inherit}
 h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em}
@@ -29,10 +30,17 @@ h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em}
 .note{font-size:.82rem;color:var(--muted)}
 
 /* demo banner */
-.demo{background:var(--ink);color:#fff;font-size:.85rem}
-.demo .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;max-width:1080px}
-.demo b{background:var(--sun);color:var(--ink);border-radius:999px;padding:2px 9px;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;margin-right:8px}
-.demo a{color:var(--sun);font-weight:600;text-decoration:none;white-space:nowrap}
+.demo{position:sticky;top:0;z-index:40;color:#fff;background:linear-gradient(100deg,#17141F 0%,#2A1F5E 100%);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 10px 24px -16px rgba(23,20,31,.6)}
+.demo .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;max-width:1080px}
+.d-logo{flex:none;display:block;width:34px;height:34px}
+.d-logo svg{width:100%;height:100%;display:block}
+.d-txt{flex:1;min-width:0;display:grid;gap:1px;line-height:1.25}
+.d-tag{display:inline-flex;align-items:center;gap:7px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
+.d-tag i{width:7px;height:7px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.d-sub{font-size:.8rem;color:#D9D2F5;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.d-btn{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:var(--sun);color:var(--ink);font-size:.85rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .15s,transform .15s}
+.d-btn:hover{background:#FFCB1F;transform:translateY(-1px)}
 
 /* profile */
 .cover{height:150px;background:url("cover.svg") center/cover no-repeat,linear-gradient(120deg,#D9CCFF,#FFE9A0 60%,#FFC4B0)}
@@ -117,7 +125,9 @@ textarea.script::-webkit-scrollbar{display:none}
 
 .powered{margin:36px 0 12px;padding:26px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
 .pw-tag{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.pw-logo{font:800 1.5rem/1 var(--head);letter-spacing:-.03em;text-decoration:none}
+.pw-logo{display:inline-flex;align-items:center;gap:10px;font:800 1.5rem/1 var(--head);letter-spacing:-.03em;text-decoration:none}
+.pw-logo svg{width:38px;height:38px;flex:none}
+.pw-logo span{padding-bottom:3px}
 .pw-logo i{font-style:normal;color:var(--accent)}
 .powered p{font-size:.9rem;color:var(--muted);max-width:22em;margin:4px 0 12px}
 .pw-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:.92rem;font-weight:600;text-decoration:none;transition:background .15s}
@@ -154,8 +164,12 @@ textarea.script::-webkit-scrollbar{display:none}
 
 <div class="demo">
   <div class="wrap">
-    <span><b>Demo</b>This is what brands see when they open your link.</span>
-    <a href="index.html#join">Get early access →</a>
+    <a class="d-logo" href="index.html" aria-label="Ratepage home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A5CFF"/><stop offset="1" stop-color="#4527D6"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lg3)"/><path d="M24 20v26" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><path d="M24 32c0-8 6-12 15-11" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><circle cx="43.5" cy="43.5" r="5.5" fill="#FFD84D"/></svg></a>
+    <div class="d-txt">
+      <span class="d-tag"><i></i>Live demo</span>
+      <span class="d-sub">This is what brands see when they open your link</span>
+    </div>
+    <a class="d-btn" href="index.html#join">Join waitlist</a>
   </div>
 </div>
 
@@ -291,7 +305,7 @@ textarea.script::-webkit-scrollbar{display:none}
 
   <footer class="powered">
     <span class="pw-tag">Made with</span>
-    <a class="pw-logo" href="index.html">rate<i>page</i>.me</a>
+    <a class="pw-logo" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A5CFF"/><stop offset="1" stop-color="#4527D6"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lg2)"/><path d="M24 20v26" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><path d="M24 32c0-8 6-12 15-11" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><circle cx="43.5" cy="43.5" r="5.5" fill="#FFD84D"/></svg><span>rate<i>page</i>.me</span></a>
     <p>Your rates, in one link. Build a page like this for your bio.</p>
     <a class="pw-btn" href="index.html#join">Create your own page →</a>
   </footer>
@@ -311,7 +325,7 @@ textarea.script::-webkit-scrollbar{display:none}
     <p class="note">Demo only. Nothing was actually sent or charged.</p>
     <div class="lines" id="lines"></div>
     <div class="paybox"><b>Next in the real product:</b> Maya confirms the date, then you pay her directly with her own payment link (card, PayPal or bank transfer). No commission, no middleman.</div>
-    <a class="btn block" href="index.html#join">I'm a creator. Get early access →</a>
+    <a class="btn block" href="index.html#join">I'm a creator. Join the waitlist →</a>
     <button class="btn block ghost" type="button" id="close">Close demo</button>
   </div>
 </div>
