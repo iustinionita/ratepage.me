@@ -1,0 +1,24 @@
+# Run:   docker compose up -d --build
+# Open:  http://192.168.1.209:2500   (host port 2500 -> container port 3000)
+#
+# First time on the host:
+#   cp .env.example .env      then fill in RESEND_API_KEY (the real .env is git-ignored and NOT baked into the image)
+#   mkdir -p data             so the SQLite folder is owned by you, not by root
+services:
+  ratepage:
+    build: .
+    image: ratepage:latest
+    container_name: ratepage
+    restart: unless-stopped
+    ports:
+      - "2500:3000"            # to expose it ONLY on that LAN address use: "192.168.1.209:2500:3000"
+    env_file:
+      - .env
+    environment:
+      PORT: "3000"
+      DB_PATH: /app/data/waitlist.sqlite
+    volumes:
+      - ./data:/app/data       # signups live here (waitlist.sqlite). Back this folder up.
+    user: "1000:1000"          # the 'node' user in the image; matches the owner of ./data on most Linux hosts
+    security_opt:
+      - no-new-privileges:true

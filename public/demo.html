@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Maya Hart · Rates & packages — Ratepage demo</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FBF7F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +26,8 @@ h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em}
 .wrap{width:100%;max-width:640px;margin:0 auto;padding:0 18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:600 1rem var(--body);text-decoration:none;cursor:pointer;transition:transform .15s,background .15s;box-shadow:0 8px 20px -8px rgba(91,61,245,.7)}
 .btn:hover{background:var(--accent-d);transform:translateY(-1px)}
+.btn{position:relative}
+.btn:before{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px;border-radius:inherit}
 .btn.block{width:100%}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .note{font-size:.82rem;color:var(--muted)}

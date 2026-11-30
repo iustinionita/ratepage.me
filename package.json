@@ -1,0 +1,15 @@
+{
+  "name": "ratepage",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ratepage landing page, waitlist API (SQLite) and welcome email (Resend)",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "stats": "node server/cli.js stats",
+    "export": "node server/cli.js export",
+    "retry-emails": "node server/cli.js retry"
+  }
+}
