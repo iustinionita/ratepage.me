@@ -110,7 +110,7 @@ Flow: form → `POST /api/join` (same origin) → validation + honeypot + rate l
 ## Open items
 - Get the user's **Resend API key into `.env`** (they should paste it themselves, never in chat or git), verify `ratepage.me` in Resend, send a real test email to the user's own address, and check spam placement.
 - Pick hosting for the Node server (VPS / Railway / Render / Fly) and point the `ratepage.me` DNS to it; HTTPS via the host or a reverse proxy.
-- Missing assets: PNG `og:image` (1200×630) for social sharing, apple-touch-icon PNGs.
+- Social sharing image: `public/og-image.png` (1200×630), referenced by `og:image` / `twitter:image` (absolute `https://ratepage.me/og-image.png`) in both pages. Source: `promo/og.html`. Promo images for influencers (story 1080×1920, post 1080×1350) are in `promo/` (`story.html`, `post.html`, rendered PNGs). Re-render any of them with Edge headless: `msedge --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=W,H --virtual-time-budget=10000 --screenshot=out.png file:///path.html`. After changing the og image, social networks cache it: re-scrape with Facebook's Sharing Debugger / LinkedIn Post Inspector.
 - Analytics (Plausible or Umami), privacy policy and terms (the form collects emails; GDPR deletion requests are handled by replying "remove").
 - Define the early-access promises: referral reward ("most active members get access earlier") and whether $5 is locked in.
 - Marketing plan was discussed: creator-focused short video, free rate-card templates/calculator, founding creators, communities, referral loop. Track results with UTM links per channel (`npm run stats` groups by `utm_source`).
